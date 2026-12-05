@@ -323,7 +323,7 @@ React.useEffect(() => {
         title: "Free Post",
         subtitle: "",
         originalAmount: null,
-        description: "Your first ad is free. It goes live once our team approves it.",
+        description: isIndiaUser ? "Posting is free. It goes live once our team approves it." : "Your first ad is free. It goes live once our team approves it.",
         available: publishOptions.freePostAvailable === true,
         unavailableMessage: "Your free post has already been used. Continue with Pay Now.",
         accent: "#1d4ed8",
@@ -1522,7 +1522,7 @@ if (options?.error) {
 
                 <div style={sectionCardStyle}>
                   <div style={listWrapStyle}>
-                    {publishMethods.map((method) => {
+                    {(isIndiaUser ? publishMethods.filter((m) => m.key === "free_post") : publishMethods).map((method) => {
                       const active = selectedPublishMethod === method.key;
                       return (
                         <button
