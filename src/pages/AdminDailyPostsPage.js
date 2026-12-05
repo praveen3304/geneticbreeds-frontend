@@ -218,7 +218,7 @@ export default function AdminDailyPostsPage() {
 
   const handleApproveAd = async (pet) => {
     const ok = window.confirm(
-      "Approve this ad?\n\n" + (pet.title || "Untitled") + "\n\nIt will go live for 30 days."
+      "Approve this ad?\n\n" + (pet.title || "Untitled") + "\n\nIt will go live with no expiry for India users (30 days for others)."
     );
     if (!ok) return;
 

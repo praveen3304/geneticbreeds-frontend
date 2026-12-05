@@ -400,7 +400,7 @@ export default function AuthModal({ type, onClose, onSuccess }) {
                     />
                   </div>
 
-                  <div style={fieldStyle}>
+                  <div style={String(form.country).trim().toLowerCase() === "india" ? { display: "none" } : fieldStyle}>
                     <label style={labelStyle}>Referral Code</label>
                     <input
                       placeholder="Optional"

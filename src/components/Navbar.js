@@ -1560,7 +1560,7 @@ toast.success(
               <button
                 type="button"
                 onClick={() => setActiveSection(activeSection === "referral" ? "" : "referral")}
-                className={`side-item-btn ${activeSection === "referral" ? "side-item-btn-active" : ""}`} style={activeSection === "referral" ? sideItemActiveStyle : sideItemStyle}
+                className={`side-item-btn ${activeSection === "referral" ? "side-item-btn-active" : ""}`} style={isIndiaUser ? { display: "none" } : (activeSection === "referral" ? sideItemActiveStyle : sideItemStyle)}
               >
                 Referral Details
               </button>
@@ -1866,7 +1866,7 @@ toast.success(
                     </div>
                   )}
 
-                  {activeSection === "referral" && (
+                  {activeSection === "referral" && !isIndiaUser && (
                     <div style={sectionCardStyle}>
                       <div style={sectionHeaderRowStyle}>
                         <div>
